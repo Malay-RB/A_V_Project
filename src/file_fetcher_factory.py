@@ -7,8 +7,8 @@ from logger import pipeline_logger, validation_logger
 class FileFetcherFactory:
     """Factory for fetching generated files from local JSON or Postgres."""
 
-    BASE_INPUT_PATH = Path(r"C:\Vivek_Main\Manim_project\inputbox")
-    BASE_JSON_PATH = Path(r"C:\Vivek_Main\Manim_project\jsonfiles\Pythagoras.json")
+    BASE_INPUT_PATH = Path(r"C:\Vivek_Main\New_E2E\inputbox")
+    BASE_JSON_PATH = Path(r"C:\Vivek_Main\New_E2E\json_files\Pythagoras.json")
 
     @staticmethod
     def _get_latest_folder(base_path: Path):

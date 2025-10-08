@@ -7,7 +7,7 @@ from parsers.base_handler import InputHandlerFactory
 from file_fetcher_factory import FileFetcherFactory
 from processor.process_factory import ProcessFactory
 from saver_factory import SaverFactory
-from table_gen import Table_gen
+# from table_gen import Table_gen
 from logger import pipeline_logger, validation_logger
 
 
@@ -44,12 +44,12 @@ async def process_pipeline(generated_files, video: str, audio: str, run_from: st
         video_task = asyncio.create_task(run_in_executor(executor, video_callable))
         audio_task = asyncio.create_task(run_in_executor(executor, audio_callable))
         video_bytes_list, audio_bytes_list = await asyncio.gather(video_task, audio_task)
-        Table_gen.table_generator(generated_files, video_bytes_list, audio_bytes_list)
+        # Table_gen.table_generator(generated_files, video_bytes_list, audio_bytes_list)
 
     final_video_bytes = MergerFactory.merge_all_videos_with_audio(video_bytes_list, audio_bytes_list)
 
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    filename = f"final_video_{timestamp}.mp4"
+    filename = f"final_video_{timestamp}.mp4" 
 
     output_path = SaverFactory.save_final_video(
         video_bytes=final_video_bytes,

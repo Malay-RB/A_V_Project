@@ -9,7 +9,7 @@ from logger import pipeline_logger, validation_logger
 class InputHandler(ABC):
     """Abstract base for input handlers."""
 
-    BASE_INPUT_PATH = Path(r"C:\Vivek_Main\Manim_project\inputbox")
+    BASE_INPUT_PATH = Path(r"C:\Vivek_Main\New_E2E\inputbox")
 
     def __init__(self):
         self.credentials = None
@@ -20,6 +20,11 @@ class InputHandler(ABC):
 
     @abstractmethod
     def handle(self, data,file_types=None):
+        pass
+
+    @abstractmethod
+    def handle_from_list(self, data: list[dict], file_types: list[str], base_name: str = "api_input"):
+        """Generate files directly from a list of dicts (used by API)"""
         pass
 
     # ✅ Common folder/file generation logic moved here
@@ -64,6 +69,14 @@ class InputHandler(ABC):
 
 class JsonHandler(InputHandler):
     """Concrete handler for JSON input."""
+
+    def handle_from_list(self, data: list[dict], file_types: list[str], base_name: str = "api_input"):
+        """
+        Generate files directly from a list of dicts.
+        This is the method your API will call.
+        """
+        pipeline_logger.info(f"📝 Generating Python and TXT files from API input")
+        return self._generate_files(data, base_name, file_types)
 
     def set_credentials(self, credentials: dict):
         self.credentials = credentials

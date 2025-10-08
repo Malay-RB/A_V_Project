@@ -9,7 +9,7 @@ class Settings:
     FILE_TYPES = ["py", "txt"]
 
 
-    JSON_FILE_PATH = Path(r"C:\Vivek_Main\Manim_project\jsonfiles\Pythagoras.json")
+    JSON_FILE_PATH = Path(r"C:\Vivek_Main\New_E2E\json_files\Pythagoras.json")
 
 
     POSTGRES = {
