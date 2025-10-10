@@ -4,7 +4,7 @@ from pydub import AudioSegment
 from pathlib import Path
 from io import BytesIO
 import os
-from logger import pipeline_logger, validation_logger
+from src.logger import pipeline_logger, validation_logger
 
 
 class AudioFactory:

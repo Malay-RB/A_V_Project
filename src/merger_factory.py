@@ -2,8 +2,8 @@ import os
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 import subprocess
-from config import Settings
-from logger import pipeline_logger, validation_logger
+from src.config import Settings
+from src.logger import pipeline_logger, validation_logger
 
 debugging=Settings.debugging
 

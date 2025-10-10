@@ -2,7 +2,7 @@
 from gtts import gTTS
 from io import BytesIO
 from pathlib import Path
-from logger import pipeline_logger, validation_logger
+from src.logger import pipeline_logger, validation_logger
 
 
 class AudioFactory:

@@ -1,0 +1,121 @@
+# api.py
+from fastapi import FastAPI, HTTPException
+from pydantic import RootModel, BaseModel
+from typing import List, Dict
+import os
+import json
+from datetime import datetime
+
+from src.config import Settings
+from src.main import prepare_files, process_pipeline
+from src.logger import pipeline_logger
+
+app = FastAPI(title="Pipeline API", version="1.3")
+
+
+# ----------------- Stage 1 Input Model -----------------
+class Stage1Input(RootModel):
+    root: List[Dict]  # list of scripts
+
+
+@app.post("/generate-files-api")
+async def generate_files_endpoint(data: Stage1Input):
+    try:
+        scripts = data.root
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        folder_name = f"temp_input_{timestamp}"
+        folder_path = os.path.join(Settings.JSON_SAVE_DIR, folder_name)
+        os.makedirs(folder_path, exist_ok=True)
+
+        json_file_path = os.path.join(folder_path, f"input_{timestamp}.json")
+        with open(json_file_path, "w", encoding="utf-8") as f:
+            json.dump(scripts, f, ensure_ascii=False, indent=4)
+
+        pipeline_logger.info(f"📄 Saved input JSON at: {json_file_path}")
+
+        # Reuse existing Stage 1 logic
+        generated_files = prepare_files(
+            run_from="local",
+            generate_new_files=True,
+            file_types=Settings.FILE_TYPES,
+            input_data=scripts
+        )
+
+        # Move generated files into temp folder
+        for file_path in generated_files[1]:
+            os.replace(file_path, os.path.join(folder_path, os.path.basename(file_path)))
+
+        pipeline_logger.info(f"✅ Generated {len(generated_files[1])} files in folder: {folder_path}")
+
+        return {
+            "status": "success",
+            "folder_path": folder_path,
+            "json_file": json_file_path,
+            "generated_files_count": len(generated_files[1])
+        }
+
+    except Exception as e:
+        pipeline_logger.exception("❌ Error in /generate-files-api endpoint")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+# ----------------- Stage 2 Input Model -----------------
+class Stage2Input(BaseModel):
+    folder_path: str
+
+
+def get_all_files(folder_path: str, extensions=(".py", ".txt")) -> List[str]:
+    all_files = []
+    for root, _, files in os.walk(folder_path):
+        for f in files:
+            if f.lower().endswith(extensions):
+                all_files.append(os.path.join(root, f))
+    return sorted(all_files)
+
+
+@app.post("/generate-video-api")
+async def generate_video_endpoint(data: Stage2Input):
+    try:
+        base_directory = data.folder_path
+        pipeline_logger.info(f"🎬 Received directory path: {base_directory}")
+
+        if not os.path.exists(base_directory):
+            raise HTTPException(status_code=400, detail=f"Folder not found: {base_directory}")
+
+        # Collect .py and .txt files
+        py_files = get_all_files(base_directory, extensions=(".py",))
+        txt_files = get_all_files(base_directory, extensions=(".txt",))
+        if not py_files or not txt_files:
+            raise HTTPException(status_code=400, detail=f"No .py or .txt files found in {base_directory}")
+
+        generated_files = {
+            "py_files": py_files,
+            "txt_files": txt_files
+        }
+
+        pipeline_logger.info(f"📂 Found {len(py_files)} .py and {len(txt_files)} .txt files for processing")
+
+        # Reuse existing Stage 2 logic
+        output_path = await process_pipeline(
+            generated_files,
+            video_processor=Settings.VIDEO_PROCESSOR,
+            audio_processor=Settings.AUDIO_PROCESSOR,
+            run_from=Settings.RUN_FROM
+        )
+
+        pipeline_logger.info(f"🎉 Final video generated at: {output_path}")
+
+        return {
+            "status": "success",
+            "message": "Final video generated successfully.",
+            "output_path": output_path
+        }
+
+    except Exception as e:
+        pipeline_logger.exception("❌ Error in /generate-video-api endpoint")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.get("/")
+def home():
+    return {"message": "🚀 Pipeline API running successfully!"}

@@ -2,7 +2,7 @@
 import os
 import psycopg2
 from pathlib import Path
-from logger import pipeline_logger, validation_logger
+from src.logger import pipeline_logger, validation_logger
 
 
 class BaseSaver:

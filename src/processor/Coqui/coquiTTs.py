@@ -3,7 +3,7 @@ from TTS.api import TTS
 from pydub import AudioSegment
 from pathlib import Path
 import os
-from logger import pipeline_logger, validation_logger
+from src.logger import pipeline_logger, validation_logger
 
 
 class AudioFactory:

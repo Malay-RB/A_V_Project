@@ -4,7 +4,7 @@ import subprocess
 import re
 import shutil
 from pathlib import Path
-from logger import pipeline_logger, validation_logger
+from src.logger import pipeline_logger, validation_logger
 
 
 class VideoFactory:

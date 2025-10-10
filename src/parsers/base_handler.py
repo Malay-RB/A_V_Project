@@ -3,13 +3,13 @@ from pathlib import Path
 from datetime import datetime
 from abc import ABC, abstractmethod
 import psycopg2
-from logger import pipeline_logger, validation_logger
+from src.logger import pipeline_logger, validation_logger
 
 
 class InputHandler(ABC):
     """Abstract base for input handlers."""
 
-    BASE_INPUT_PATH = Path(r"C:\Vivek_Main\New_E2E\inputbox")
+    BASE_INPUT_PATH = Path(r"C:\Vivek_Main\API_tutor\inputbox")
 
     def __init__(self):
         self.credentials = None

@@ -9,8 +9,9 @@ class Settings:
     FILE_TYPES = ["py", "txt"]
 
 
-    JSON_FILE_PATH = Path(r"C:\Vivek_Main\New_E2E\json_files\Pythagoras.json")
+    JSON_FILE_PATH = Path(r"C:\Vivek_Main\API_tutor\json_files\Pythagoras.json")
 
+    TEMP_GENERATED_FOLDER = Path(r"C:\Vivek_Main\API_tutor\json_files")
 
     POSTGRES = {
         "host": "localhost",

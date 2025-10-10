@@ -1,0 +1,20 @@
+[
+  {
+    "script_seq": 1,
+    "script_for_manim": "Display the text 'Hello World!' in the center of the screen with a writing animation.",
+    "script_voice_over": "Hello World! Welcome to the demo.",
+    "script_length": 5
+  },
+  {
+    "script_seq": 2,
+    "script_for_manim": "Show the text 'This is Stage 2' fading in from the background.",
+    "script_voice_over": "This is Stage 2 of the video.",
+    "script_length": 7
+  },
+  {
+    "script_seq": 3,
+    "script_for_manim": "Draw a simple circle in the center of the screen with a drawing animation.",
+    "script_voice_over": "Here we have a simple circle animation.",
+    "script_length": 4
+  }
+]

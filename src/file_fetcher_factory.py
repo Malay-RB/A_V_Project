@@ -1,14 +1,14 @@
 # C:\Vivek_Main\tutter\src\file_fetcher_factory.py
 from pathlib import Path
-from parsers.base_handler import InputHandlerFactory  # <-- JsonHandler & PostgresHandler
-from logger import pipeline_logger, validation_logger
+from src.parsers.base_handler import InputHandlerFactory  # <-- JsonHandler & PostgresHandler
+from src.logger import pipeline_logger, validation_logger
 
 
 class FileFetcherFactory:
     """Factory for fetching generated files from local JSON or Postgres."""
 
-    BASE_INPUT_PATH = Path(r"C:\Vivek_Main\New_E2E\inputbox")
-    BASE_JSON_PATH = Path(r"C:\Vivek_Main\New_E2E\json_files\Pythagoras.json")
+    BASE_INPUT_PATH = Path(r"C:\Vivek_Main\API_tutor\inputbox")
+    BASE_JSON_PATH = Path(r"C:\Vivek_Main\API_tutor\json_files\Pythagoras.json")
 
     @staticmethod
     def _get_latest_folder(base_path: Path):

@@ -4,7 +4,7 @@ import numpy as np
 from io import BytesIO
 from pathlib import Path
 from kokoro import KPipeline
-from logger import pipeline_logger, validation_logger
+from src.logger import pipeline_logger, validation_logger
 
 
 class AudioFactory:

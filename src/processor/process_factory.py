@@ -1,8 +1,8 @@
-from processor.Manim.video_factory import VideoFactory
-from processor.Pyttsx.audio_factory import AudioFactory as PyttsxAudioFactory
-from processor.Coqui.coquiTTs import AudioFactory as CoquiAudioFactory
-from processor.IndicTTS.indicTTs import AudioFactory as IndicTTSAudioFactory
-from processor.Kokoro.kokoro import AudioFactory as KokoroAudioFactory
+from src.processor.Manim.video_factory import VideoFactory
+from src.processor.Pyttsx.audio_factory import AudioFactory as PyttsxAudioFactory
+from src.processor.Coqui.coquiTTs import AudioFactory as CoquiAudioFactory
+from src.processor.IndicTTS.indicTTs import AudioFactory as IndicTTSAudioFactory
+from src.processor.Kokoro.kokoro import AudioFactory as KokoroAudioFactory
 
 
 class ProcessFactory:
